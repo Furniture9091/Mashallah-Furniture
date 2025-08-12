@@ -1,0 +1,95 @@
+/* styles.css - CSS-only slider, furniture theme */
+
+:root{
+  --wood:#5d4037;
+  --accent:#ffcc80;
+  --bg:#f5f0eb;
+  --text:#3e2723;
+}
+
+*{box-sizing:border-box}
+body{font-family: 'Segoe UI', Tahoma, Geneva, sans-serif; margin:0; color:var(--text); background:var(--bg)}
+
+header.hero{
+  position:relative;
+  height:60vh;
+  min-height:420px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  color:white;
+}
+
+/* slider stack */
+.slider{position:absolute; inset:0; z-index:0;}
+
+/* each slide covers the area and will fade in/out using keyframes */
+.slide{
+  position:absolute;
+  inset:0;
+  background-size:cover;
+  background-position:center;
+  opacity:0;
+  animation:fade 25s infinite;
+}
+
+/* stagger animation by delays for 5 slides */
+.s1{background-image: url('https://images.unsplash.com/photo-1616627781166-9d7b8a2f6d8d?auto=format&fit=crop&w=1600&q=80'); animation-delay:0s;}
+.s2{background-image: url('https://images.unsplash.com/photo-1587032360328-1c6d251f9f0f?auto=format&fit=crop&w=1600&q=80'); animation-delay:5s;}
+.s3{background-image: url('https://images.unsplash.com/photo-1616628184666-2b8bcc6b3c9a?auto=format&fit=crop&w=1600&q=80'); animation-delay:10s;}
+.s4{background-image: url('https://images.unsplash.com/photo-1540574163026-643ea20ade25?auto=format&fit=crop&w=1600&q=80'); animation-delay:15s;}
+.s5{background-image: url('https://images.unsplash.com/photo-1556911220-e15b29be8c8b?auto=format&fit=crop&w=1600&q=80'); animation-delay:20s;}
+
+/* fade animation: each 25s cycle, 5 slides -> 5s visible each with smooth fade */
+@keyframes fade{
+  0%{opacity:0}
+  4%{opacity:1}
+  20%{opacity:1}
+  24%{opacity:0}
+  100%{opacity:0}
+}
+
+/* overlay to darken images for readable text */
+.slider::after{
+  content:'';
+  position:absolute; inset:0; background:linear-gradient(180deg, rgba(0,0,0,0.35), rgba(0,0,0,0.5));
+  z-index:1;
+}
+
+/* top bar content */
+.hero-inner{position:relative; z-index:2; width:100%; display:flex; justify-content:space-between; align-items:center; padding:18px 36px}
+.brand{font-weight:700; font-size:1.4rem; display:flex; align-items:center; gap:8px; color:white}
+.brand span{font-size:1.1rem; letter-spacing:1px}
+
+.top-nav a{color:white; text-decoration:none; margin-left:18px; font-weight:600}
+.top-nav a:hover{border-bottom:2px solid var(--accent)}
+
+/* main caption */
+.hero-caption{position:relative; z-index:2; text-align:center; padding:18px 30px; max-width:900px}
+.hero-caption h1{font-size:2.4rem; margin:0 0 10px; text-shadow:0 2px 6px rgba(0,0,0,0.4)}
+.hero-caption p{margin:0 0 16px; font-size:1.1rem}
+
+/* WhatsApp button */
+.whatsapp-button{display:inline-flex; align-items:center; gap:8px; background:#25d366; color:white; padding:10px 14px; border-radius:8px; text-decoration:none; font-weight:700}
+.whatsapp-button img{width:20px}
+
+/* sections */
+.section{padding:60px 18px; text-align:center}
+.section h2{margin:0 0 10px}
+.cards{display:flex; flex-wrap:wrap; justify-content:center; gap:18px; margin-top:18px}
+.card{background:white; padding:18px; width:260px; border-radius:10px; box-shadow:0 6px 18px rgba(0,0,0,0.12); font-weight:600}
+
+/* contact card */
+.contact-card{display:inline-block; background:white; padding:20px; border-radius:10px; box-shadow:0 6px 18px rgba(0,0,0,0.12)}
+
+/* footer */
+footer{background:var(--wood); color:white; text-align:center; padding:14px 10px;}
+
+/* responsive tweaks */
+@media (max-width:800px){
+  .hero-caption h1{font-size:1.6rem}
+  .hero-inner{padding:12px 18px}
+  .top-nav{display:none}
+  .cards{flex-direction:column; align-items:center}
+}
